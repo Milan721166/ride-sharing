@@ -1,4 +1,27 @@
 services:
+  api:
+    build: ./backend
+    restart: unless-stopped
+    environment:
+      MONGODB_URL: ${MONGODB_URL:-mongodb://mongodb:27017}
+      DATABASE_NAME: ${DATABASE_NAME:-autoflow}
+      AUTH_SECRET: ${AUTH_SECRET:-change-this-in-production}
+      SEED_DEMO_DATA: ${SEED_DEMO_DATA:-false}
+    expose:
+      - "8000"
+    ports:
+      - "8000:8000"
+    depends_on:
+      - mongodb
+
+  web:
+    build: ./frontend
+    restart: unless-stopped
+    ports:
+      - "80:80"
+    depends_on:
+      - api
+
   mongodb:
     image: mongo:7
     container_name: autoflow-mongodb

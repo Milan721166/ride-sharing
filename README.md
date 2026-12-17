@@ -28,7 +28,18 @@ npm install
 npm run dev
 ```
 
-Open http://localhost:5173. The API seeds example vehicles and customers on first startup when MongoDB is available.
+Open http://localhost:5173. Demo seeding is disabled by default; set `SEED_DEMO_DATA=true` only when you want sample records.
+
+## Coolify deployment
+
+The Compose file now contains three services: `web` (the domain target), `api`, and `mongodb`. In Coolify, deploy the repository and assign your domain to the `web` service on port `80`. Add these environment variables in Coolify, using your existing MongoDB connection string as the value of `MONGODB_URL`:
+
+```text
+MONGODB_URL=your-mongodb-connection-string
+DATABASE_NAME=autoflow
+AUTH_SECRET=use-a-long-random-secret
+SEED_DEMO_DATA=false
+```
 
 ## Authentication
 

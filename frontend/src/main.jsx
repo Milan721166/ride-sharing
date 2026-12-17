@@ -5,7 +5,7 @@ import './styles.css';
 import './auth.css';
 import './live.css';
 
-const API = 'http://localhost:8000/api';
+const API = import.meta.env.VITE_API_URL || '/api';
 const emptyStats = { revenue: 0, active_bookings: 0, fleet_size: 0, available: 0, rented: 0, maintenance: 0, revenue_by_month: [] };
 
 async function api(path, options = {}) { const token = localStorage.getItem('autoflow_token'); const response = await fetch(API + path, { headers: { 'Content-Type': 'application/json', ...(token ? { Authorization: `Bearer ${token}` } : {}) }, ...options }); if (!response.ok) throw new Error((await response.json().catch(() => ({}))).detail || 'Request failed'); return response.json(); }
