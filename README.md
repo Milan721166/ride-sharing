@@ -32,7 +32,7 @@ Open http://localhost:5173. Demo seeding is disabled by default; set `SEED_DEMO_
 
 ## Coolify deployment
 
-The Compose file now contains three services: `web` (the domain target), `api` (host port `2589`), and `mongodb`. In Coolify, deploy the repository and assign your domain to the `web` service on port `80`. Add these environment variables in Coolify, using your existing MongoDB connection string as the value of `MONGODB_URL`:
+The Compose file now contains three services: `web` (host port `8593`, the domain target), `api` (host port `2589`), and `mongodb`. In Coolify, deploy the repository and assign your domain to the `web` service on port `8593`. Add these environment variables in Coolify, using your existing MongoDB connection string as the value of `MONGODB_URL`:
 
 ```text
 MONGODB_URL=your-mongodb-connection-string
